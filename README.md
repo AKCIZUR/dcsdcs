@@ -33,8 +33,10 @@ npm run build
 npm run preview
 ```
 
+## Deploy to GitHub Pages
 
-## Notes
+1. Push the repository to GitHub.
+2. In **Settings → Pages**, choose **GitHub Actions** as the source.
+3. The workflow in `.github/workflows/deploy.yml` builds from `src/.vitepress/dist` and deploys automatically on pushes to `main`.
 
-- Forced dark appearance for the API-docs clone.
-- Shiki code blocks use a dark theme for stronger syntax contrast on a black background.
+For GitHub Pages, the site base is set automatically from `VITEPRESS_BASE_URL` in the workflow.

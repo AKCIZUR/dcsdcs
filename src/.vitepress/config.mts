@@ -1,15 +1,27 @@
 import { defineConfig } from 'vitepress'
 
+const isGitHubPages = process.env.GITHUB_PAGES === 'true'
+const repoName = process.env.VITEPRESS_BASE_URL
+  ? process.env.VITEPRESS_BASE_URL
+  : isGitHubPages
+    ? `/${process.env.GITHUB_REPOSITORY?.split('/').pop() ?? 'vitepress-remake'}/`
+    : '/'
+
 export default defineConfig({
   title: 'Docs',
   description: 'Beautiful API documentation site',
   lang: 'en-US',
+  base: repoName.endsWith('/') ? repoName : `${repoName}/`,
   cleanUrls: true,
   lastUpdated: false,
   appearance: 'force-dark',
+  ignoreDeadLinks: true,
   markdown: {
     lineNumbers: false,
-    theme: 'vitesse-dark',
+    theme: {
+      light: 'vitesse-light',
+      dark: 'vitesse-dark',
+    },
   },
   themeConfig: {
     siteTitle: 'Docs',
